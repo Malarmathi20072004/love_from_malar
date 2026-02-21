@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Love API ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f3d2e, #4b1c2b);
+    color: white;
+    text-align: center;
+}
+
+/* Header */
+.header {
+    padding: 30px;
+    font-size: 30px;
+    font-weight: bold;
+    background: linear-gradient(to right, #ffd700, #ffb347);
+    color: #4b1c2b;
+}
+
+/* Subtitle */
+.subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Console Box */
+.console {
+    margin: 60px auto;
+    width: 70%;
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0px 0px 25px rgba(255,215,0,0.4);
+}
+
+/* Input */
+input {
+    width: 300px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+/* Button */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #ffd700, #ff6f61);
+    color: black;
+    font-weight: bold;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Output */
+#output {
+    margin-top: 30px;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    white-space: pre-wrap;
+    color: #ffd700;
+    font-size: 15px;
+}
+
+/* Hint */
+.hint {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #ffd700;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🌿 Different places Different cultures🛕  
+<div class="subtitle">
+But one beautiful connection ❤️</div>
+</div>
+
+
+<div class="console">
+
+<h2>💻 Love API Console</h2>
+
+<p>Send Request Endpoint</p>
+
+<input id="endpoint" placeholder="try: why-i-like-you">
+<button onclick="sendRequest()">Send Request</button>
+
+<div id="output">
+Waiting for your request...
+</div>
+
+<div class="hint">
+💡 Try endpoints: <br>
+why-i-like-you | our-bond | future-with-you | always-for-you | what-makes-you-special
+</div>
+
+
+<br><br>
+
+<button onclick="showLoveQuestion()">
+    Click For More Love❤️
+</button>
+
+<div id="loveSection" style="display:none; margin-top:40px;">
+    
+    <hr style="border:1px solid #ffd700; margin-bottom:20px;">
+
+    <h2>hehehehehe</h2>
+    <p>Do you like me?</p>
+
+    <div style="position:relative; height:80px; margin-top:20px;">
+        <button onclick="sayYes()">Yes 💖</button>
+
+        <button id="noBtn"
+            onmouseover="moveNoButton()"
+            style="position:absolute; margin-left:20px;">
+            No 😜
+        </button>
+    </div>
+
+    <div id="loveMessage" style="margin-top:25px; font-size:18px; color:#ffd700;"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function sendRequest() {
+
+    let endpoint = document.getElementById("endpoint").value;
+
+    document.getElementById("output").innerText = "Sending request... ❤️";
+
+    setTimeout(() => {
+
+        // fetch(`http://127.0.0.1:5000/${endpoint}`)
+        fetch(`/${endpoint}`)
+        .then(res => res.json())
+        .then(data => {
+
+            let formatted = JSON.stringify(data, null, 2);
+
+            typeWriter(formatted);
+
+        })
+        .catch(() => {
+
+            document.getElementById("output").innerText =
+            "❌ Endpoint not found... But my love always exists ❤️";
+
+        });
+
+    }, 800);
+}
+
+
+/* Typing Animation */
+function typeWriter(text) {
+
+    let i = 0;
+    let speed = 20;
+    document.getElementById("output").innerText = "";
+
+    function typing() {
+
+        if (i < text.length) {
+
+            document.getElementById("output").innerText += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+
+    typing();
+}
+
+function showLoveQuestion() {
+    document.getElementById("loveSection").style.display = "block";
+}
+
+function moveNoButton() {
+    let button = document.getElementById("noBtn");
+
+    let x = Math.random() * 250;
+    let y = Math.random() * 50;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function sayYes() {
+    document.getElementById("loveMessage").innerText =
+    "😂 I knew it Bro !Poi velaiya paruu da venna ❤️✨";
+}
+
+</script>
+
+</body>
+</html>
